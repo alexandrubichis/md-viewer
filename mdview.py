@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """MD Viewer: a simple Markdown viewer for GNOME."""
 
+from html import escape as html_escape
 import json
 import os
 import sys
@@ -14,7 +15,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, WebKit  # noqa: E402
 
 APP_ID = "io.github.alexandrubichis.MdView"
 APP_NAME = "MD Viewer"
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 ASSETS = os.path.join(HERE, "assets")
@@ -432,7 +433,7 @@ class Window(Adw.ApplicationWindow):
 
         self._base_uri = gfile.get_uri()
         self._page_ready = False
-        self.view.load_html(self._template, self._base_uri)
+        self.view.load_html(self._page_html(), self._base_uri)
         self.stack.set_visible_child_name("document")
         return True
 
@@ -612,7 +613,9 @@ class Window(Adw.ApplicationWindow):
         elif message.get("type") == "diagram":
             self._diagram_open = message.get("open") is True
 
-    def _push_theme(self):
+    @staticmethod
+    def _theme():
+        """(dark, accent, link) for the current system style."""
         style = Adw.StyleManager.get_default()
         dark = style.get_dark()
         if HAS_ACCENT:
@@ -621,6 +624,27 @@ class Window(Adw.ApplicationWindow):
             link = link.to_string()
         else:
             accent, link = DEFAULT_ACCENT, DEFAULT_LINK[dark]
+        return dark, accent, link
+
+    def _page_html(self):
+        """The page template with the theme and width already set, so a new
+        page is drawn in the right colors from its first frame."""
+        dark, accent, link = self._theme()
+        values = {
+            "THEME": "dark" if dark else "light",
+            "WIDTH": self.get_application().settings["page_width"],
+            "ACCENT": accent,
+            "LINK": link,
+            "LIGHT_MEDIA": "not all" if dark else "all",
+            "DARK_MEDIA": "all" if dark else "not all",
+        }
+        html = self._template
+        for key, value in values.items():
+            html = html.replace("{{%s}}" % key, html_escape(value, quote=True))
+        return html
+
+    def _push_theme(self):
+        dark, accent, link = self._theme()
 
         bg = Gdk.RGBA()
         bg.parse(PAGE_BG[dark])

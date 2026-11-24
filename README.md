@@ -22,7 +22,7 @@ Download `mdview_<version>_all.deb` from the
 double-click it, or run:
 
 ```sh
-sudo apt install ./mdview_1.4.0_all.deb
+sudo apt install ./mdview_1.4.1_all.deb
 ```
 
 apt installs the dependencies (GTK 4, libadwaita, WebKitGTK 6) automatically.

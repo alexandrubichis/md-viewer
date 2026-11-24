@@ -1,12 +1,12 @@
 <!doctype html>
-<html>
+<html data-theme="{{THEME}}" data-width="{{WIDTH}}" style="--accent: {{ACCENT}}; --link: {{LINK}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; img-src * data: file: blob:; media-src * file:; font-src file:">
-<link rel="stylesheet" id="hljs-light" href="{{ASSETS}}/vendor/hljs-light.css">
-<link rel="stylesheet" id="hljs-dark" href="{{ASSETS}}/vendor/hljs-dark.css" media="not all">
+<link rel="stylesheet" id="hljs-light" href="{{ASSETS}}/vendor/hljs-light.css" media="{{LIGHT_MEDIA}}">
+<link rel="stylesheet" id="hljs-dark" href="{{ASSETS}}/vendor/hljs-dark.css" media="{{DARK_MEDIA}}">
 <link rel="stylesheet" href="{{ASSETS}}/style.css">
 </head>
 <body>

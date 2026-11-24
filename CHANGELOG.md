@@ -4,6 +4,12 @@ All notable changes to MD Viewer are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] - 2026-11-24
+
+### Fixed
+- No white flash when following a link in dark style: a new page is drawn in
+  the right colors and width from its first frame.
+
 ## [1.4.0] - 2026-11-11
 
 ### Added
@@ -83,6 +89,7 @@ All notable changes to MD Viewer are listed here. The format follows
 - Raw HTML in documents is sanitized; scripts don't run.
 - `.deb` package with app icon, menu entry and App Center metadata.
 
+[1.4.1]: https://github.com/alexandrubichis/md-viewer/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/alexandrubichis/md-viewer/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/alexandrubichis/md-viewer/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/alexandrubichis/md-viewer/compare/v1.2.0...v1.2.1
