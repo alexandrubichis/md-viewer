@@ -25,7 +25,8 @@ def main():
 
     def on_startup(_app):
         app.settings.update(
-            page_width=width, window_width=1200, window_height=900, maximized=False
+            page_width=width, window_width=1200, window_height=900, maximized=False,
+            whats_new_seen=mdview.VERSION,  # No What's New dialog in the picture.
         )
         if scheme:
             forced = Adw.ColorScheme.FORCE_DARK if scheme == "dark" else Adw.ColorScheme.FORCE_LIGHT

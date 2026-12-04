@@ -19,6 +19,8 @@ cp data/$APP_ID.desktop "$ROOT/usr/share/applications/"
 cp data/$APP_ID.metainfo.xml "$ROOT/usr/share/metainfo/"
 cp data/icons/hicolor/scalable/apps/$APP_ID.svg "$ROOT/usr/share/icons/hicolor/scalable/apps/"
 cp data/icons/hicolor/scalable/actions/*.svg "$ROOT/usr/share/icons/hicolor/scalable/actions/"
+mkdir -p "$ROOT/usr/share/mdview/data"
+cp data/ai-jokes.json "$ROOT/usr/share/mdview/data/"
 cp packaging/copyright "$ROOT/usr/share/doc/mdview/"
 cp CHANGELOG.md "$ROOT/usr/share/doc/mdview/"
 

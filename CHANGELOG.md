@@ -4,6 +4,39 @@ All notable changes to MD Viewer are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] - 2026-12-04
+
+### Added
+- Edit mode for quick fixes (<kbd>Ctrl</kbd>+<kbd>E</kbd> or the pencil
+  button): the Markdown source next to the page, or above it in a narrow
+  window, and the page updates as you type. <kbd>Ctrl</kbd>+<kbd>S</kbd> or
+  **Save** writes the file; a dot in the title marks unsaved changes.
+- Select a word in the page before <kbd>Ctrl</kbd>+<kbd>E</kbd> and the
+  editor opens with that word selected in the Markdown; otherwise it opens
+  where you were reading.
+- What's New opens once after each update (and after the first install),
+  with the release notes grouped as Features, Improvements and Bug Fixes,
+  and a word from the overworked AI who wrote them. It shows again on the
+  next launch until it's dismissed. The notes come from the metainfo file,
+  the jokes from `data/ai-jokes.json`.
+- Saving keeps the file as it was: line endings, byte order mark and
+  permissions. The file is replaced in one step, so a failed save can't
+  leave it half written.
+- Unsaved changes are never dropped without asking: closing the window,
+  quitting, following a link, going back or forward, opening another file,
+  reloading and leaving edit mode offer Save, Discard or Cancel.
+- If another program changes the file while you edit, the editor takes the
+  new version when you have no unsaved changes. Otherwise your text is kept,
+  a banner offers to reload, and saving asks before replacing the other
+  program's version.
+- Markdown highlighting in the editor when GtkSourceView 5 is installed
+  (recommended by the package).
+- Read-only files and files that aren't UTF-8 open as before; the edit button
+  is disabled and says why.
+
+### Changed
+- <kbd>Esc</kbd> no longer closes the window while editing.
+
 ## [1.5.0] - 2026-12-04
 
 ### Added
@@ -107,6 +140,7 @@ All notable changes to MD Viewer are listed here. The format follows
 - Raw HTML in documents is sanitized; scripts don't run.
 - `.deb` package with app icon, menu entry and App Center metadata.
 
+[1.6.0]: https://github.com/alexandrubichis/md-viewer/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/alexandrubichis/md-viewer/compare/v1.4.2...v1.5.0
 [1.4.2]: https://github.com/alexandrubichis/md-viewer/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/alexandrubichis/md-viewer/compare/v1.4.0...v1.4.1

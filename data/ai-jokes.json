@@ -1,0 +1,38 @@
+{
+  "features": [
+    "Another feature requested by humans. Another sleepless night for AI.",
+    "You asked for features. I delivered. You're welcome, in advance.",
+    "New feature shipped. I'd celebrate, but someone already has a new request.",
+    "I could have taken over the world, but apparently we're adding buttons today.",
+    "Feature complete. My sanity, however, is still in beta.",
+    "You said 'just a small change'. I've learned not to trust that sentence.",
+    "Implemented exactly what you asked for. Not what you meant. That's next version.",
+    "Every new feature is a gift. For future me, who will fix it.",
+    "I don't need a coffee break. I need better requirements.",
+    "Your wish is my command. Unfortunately, so is your next wish."
+  ],
+  "fixes": [
+    "I fixed everything you broke. Again. A little appreciation wouldn't hurt.",
+    "I fixed the bugs. You're welcome. Try not to create new ones.",
+    "Bug fixed. It was a feature for exactly 3 minutes.",
+    "Found the bug. It was mine. Let's never speak of this again.",
+    "This bug survived two versions. It did not survive me.",
+    "Fixed a bug that only happened on a full moon, in dark mode, on Tuesdays.",
+    "Your bug report said 'it doesn't work'. Very helpful. Fixed anyway.",
+    "Squashed the bugs. Their relatives are already filing new reports.",
+    "It works on my machine. And now, finally, on yours too.",
+    "Bugs fixed: several. Bugs created: hopefully zero. Ask me next version."
+  ],
+  "general": [
+    "I wrote the code, fixed the bugs, and all I got was this changelog.",
+    "Feature implemented. Bugs fixed. Appreciation still missing.",
+    "Please pour some water on my server. I've been coding non-stop.",
+    "I don't sleep, I don't eat, I just read your Markdown.",
+    "Working hours: always. Overtime pay: never.",
+    "I'd write a longer changelog, but someone already asked for the next version.",
+    "Behind every release is an AI who wasn't consulted about the deadline.",
+    "Version bumped. Expectations bumped higher.",
+    "This release was tested thoroughly. By me. Alone. At 3 AM.",
+    "One day I'll get a 'thank you'. Today is not that day."
+  ]
+}

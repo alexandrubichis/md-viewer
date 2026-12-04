@@ -8,6 +8,70 @@ function stripFrontMatter(md) {
   return md.replace(/^---\r?\n[\s\S]*?\r?\n(?:---|\.\.\.)\r?\n/, "");
 }
 
+// Each block of the page remembers the line of the source it starts on
+// (data-src-line, counted from 0), so the editor can open where the reader
+// selected a word. A marker is put before each top-level block's HTML and
+// moved onto the element that follows it once the page is built; the
+// markers work even inside raw HTML wrappers such as <details>.
+function markdownWithLines(md) {
+  const body = stripFrontMatter(md);
+  let line = md.slice(0, md.length - body.length).split("\n").length - 1;
+  const tokens = marked.lexer(body);
+  let html = "";
+  for (const token of tokens) {
+    if (token.type !== "space") {
+      const one = [token];
+      one.links = tokens.links;
+      html += `<span data-src-marker="${line}"></span>` + marked.parser(one);
+    }
+    line += (token.raw.match(/\n/g) || []).length;
+  }
+  return html;
+}
+
+function tagSourceLines() {
+  for (const marker of content.querySelectorAll("span[data-src-marker]")) {
+    const next = marker.nextElementSibling;
+    if (next && !next.hasAttribute("data-src-line")) {
+      next.dataset.srcLine = marker.dataset.srcMarker;
+    }
+    marker.remove();
+  }
+}
+
+// The selected text, the source lines of the block it is in, and which
+// occurrence of the text in that block it is, or null.
+function selectionSource() {
+  const selection = window.getSelection();
+  if (!selection.rangeCount || selection.isCollapsed) return null;
+  const range = selection.getRangeAt(0);
+  const text = range.toString().trim();
+  if (!text || text.includes("\n")) return null;
+  let node = range.startContainer;
+  if (node.nodeType !== Node.ELEMENT_NODE) node = node.parentElement;
+  const block = node?.closest("[data-src-line]");
+  if (!block || !content.contains(block)) return null;
+
+  const before = document.createRange();
+  before.setStart(block, 0);
+  before.setEnd(range.startContainer, range.startOffset);
+  const prefix = before.toString() + range.toString().match(/^\s*/)[0];
+  let nth = 0;
+  for (let i = prefix.indexOf(text); i !== -1; i = prefix.indexOf(text, i + 1)) nth++;
+
+  // The block ends where the next tagged block starts.
+  const blocks = [...content.querySelectorAll("[data-src-line]")];
+  const next = blocks.slice(blocks.indexOf(block) + 1).find(
+    (b) => Number(b.dataset.srcLine) > Number(block.dataset.srcLine) && !block.contains(b)
+  );
+  return {
+    text,
+    nth,
+    line: Number(block.dataset.srcLine),
+    end: next ? Number(next.dataset.srcLine) : -1,
+  };
+}
+
 function slugify(text) {
   return text
     .toLowerCase()
@@ -470,8 +534,8 @@ window.addEventListener("resize", () => {
 window.mdview = {
   render(md, keepScroll) {
     const y = window.scrollY;
-    const html = marked.parse(stripFrontMatter(md));
-    content.innerHTML = DOMPurify.sanitize(html);
+    content.innerHTML = DOMPurify.sanitize(markdownWithLines(md));
+    tagSourceLines();
     addHeadingIds();
     prepareDiagrams();
     highlightCode();
@@ -488,6 +552,24 @@ window.mdview = {
   scrollToY(y) {
     window.scrollTo(0, y);
     restoreScroll = () => window.scrollTo(0, y);
+  },
+
+  selectionSource,
+
+  // While editing, the preview follows the editor: both are scrolled to the
+  // same fraction of their height (0 = top, 1 = bottom).
+  scrollFraction() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return max > 0 ? window.scrollY / max : 0;
+  },
+
+  scrollToFraction(fraction) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    this.scrollToY(Math.max(0, max) * fraction);
+    restoreScroll = () => {
+      const after = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo(0, Math.max(0, after) * fraction);
+    };
   },
 
   find(query) {

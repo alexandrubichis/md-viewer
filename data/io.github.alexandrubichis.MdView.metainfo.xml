@@ -19,6 +19,7 @@
       <li>Tables, task lists and syntax-highlighted code</li>
       <li>Reloads automatically when the file is saved</li>
       <li>Opens links in your default browser</li>
+      <li>Quick edits with the page updating as you type</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.alexandrubichis.MdView.desktop</launchable>
@@ -27,6 +28,24 @@
     <mediatype>text/markdown</mediatype>
   </provides>
   <releases>
+    <release version="1.6.0" date="2026-12-04">
+      <description>
+        <p>New features</p>
+        <ul>
+          <li>Edit mode for quick fixes: the Markdown next to the page, which
+          updates as you type (Ctrl+E)</li>
+          <li>Select a word before pressing Ctrl+E to start editing right there</li>
+          <li>What's New shows up once after each update</li>
+        </ul>
+        <p>Improvements</p>
+        <ul>
+          <li>Saving keeps the file's line endings and permissions</li>
+          <li>Unsaved changes are never lost without asking, even if another
+          program changes the file while you edit</li>
+          <li>Markdown highlighting in the editor</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.5.0" date="2026-12-04">
       <description>
         <p>The About window has more to offer:</p>
