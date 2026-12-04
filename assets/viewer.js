@@ -439,6 +439,12 @@ function findState() {
   return [findCurrent + 1, findMarks.length];
 }
 
+// Nothing is dragged out of the page: dragging a selection, a link or an
+// image would only show a large ghost copy of it under the pointer. Text
+// can still be selected and copied. Dropping files on the window is handled
+// by the app, not here.
+document.addEventListener("dragstart", (e) => e.preventDefault());
+
 // Report the scroll position, so the app's back/forward history can
 // return to the same place.
 let scrollPending = false;

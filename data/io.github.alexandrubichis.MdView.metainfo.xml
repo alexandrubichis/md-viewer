@@ -27,6 +27,12 @@
     <mediatype>text/markdown</mediatype>
   </provides>
   <releases>
+    <release version="1.4.2" date="2026-12-04">
+      <description>
+        <p>Dragging selected text no longer shows a large copy of it over the
+        page.</p>
+      </description>
+    </release>
     <release version="1.4.1" date="2026-11-24">
       <description>
         <p>No more white flash when following a link in dark style.</p>

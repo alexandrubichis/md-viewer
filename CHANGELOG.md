@@ -4,6 +4,12 @@ All notable changes to MD Viewer are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.4.2] - 2026-12-04
+
+### Fixed
+- Dragging selected text, a link or an image no longer shows a large ghost
+  copy of it over the page. Text can still be selected and copied.
+
 ## [1.4.1] - 2026-11-24
 
 ### Fixed
@@ -89,6 +95,7 @@ All notable changes to MD Viewer are listed here. The format follows
 - Raw HTML in documents is sanitized; scripts don't run.
 - `.deb` package with app icon, menu entry and App Center metadata.
 
+[1.4.2]: https://github.com/alexandrubichis/md-viewer/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/alexandrubichis/md-viewer/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/alexandrubichis/md-viewer/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/alexandrubichis/md-viewer/compare/v1.2.1...v1.3.0
