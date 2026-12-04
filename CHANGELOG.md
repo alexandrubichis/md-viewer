@@ -4,6 +4,18 @@ All notable changes to MD Viewer are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-04
+
+### Added
+- **Report an Issue** in About opens a new GitHub issue, already filled in
+  with the app, Ubuntu, GTK, libadwaita and WebKitGTK versions.
+- A link to the project on GitHub in About.
+- **What's New** in About shows the changes in the installed version, from
+  the same release notes App Center shows.
+
+### Changed
+- The main menu item is now just "About".
+
 ## [1.4.2] - 2026-12-04
 
 ### Fixed
@@ -95,6 +107,7 @@ All notable changes to MD Viewer are listed here. The format follows
 - Raw HTML in documents is sanitized; scripts don't run.
 - `.deb` package with app icon, menu entry and App Center metadata.
 
+[1.5.0]: https://github.com/alexandrubichis/md-viewer/compare/v1.4.2...v1.5.0
 [1.4.2]: https://github.com/alexandrubichis/md-viewer/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/alexandrubichis/md-viewer/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/alexandrubichis/md-viewer/compare/v1.3.0...v1.4.0

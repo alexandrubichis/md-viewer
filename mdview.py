@@ -5,6 +5,8 @@ from html import escape as html_escape
 import json
 import os
 import sys
+from urllib.parse import quote
+from xml.etree import ElementTree
 
 import gi
 
@@ -15,7 +17,8 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, WebKit  # noqa: E402
 
 APP_ID = "io.github.alexandrubichis.MdView"
 APP_NAME = "MD Viewer"
-VERSION = "1.4.2"
+VERSION = "1.5.0"
+REPO_URL = "https://github.com/alexandrubichis/md-viewer"
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 ASSETS = os.path.join(HERE, "assets")
@@ -211,7 +214,7 @@ class Window(Adw.ApplicationWindow):
             section.append(label, f"app.theme::{name}")
         menu.append_section("Style", section)
         section = Gio.Menu()
-        section.append(f"About {APP_NAME}", "app.about")
+        section.append("About", "app.about")
         menu.append_section(None, section)
         header.pack_end(
             Gtk.MenuButton(
@@ -847,8 +850,64 @@ class Application(Adw.Application):
             application_icon=APP_ID,
             version=VERSION,
             developer_name="Alexandru Bichis",
-            comments="A simple Markdown viewer",
+            website=REPO_URL,
+            issue_url=issue_url(),
+            release_notes=release_notes(),
+            release_notes_version=VERSION,
         ).present(self.get_active_window())
+
+
+def release_notes():
+    """The notes for this version from the app's metainfo, the same text
+    App Center shows, as the markup AboutDialog takes. Empty if not found."""
+    name = f"{APP_ID}.metainfo.xml"
+    paths = [os.path.join(HERE, "data", name)]  # Running from the source tree.
+    paths += [os.path.join(d, "metainfo", name) for d in GLib.get_system_data_dirs()]
+    for path in paths:
+        try:
+            root = ElementTree.parse(path).getroot()
+        except (OSError, ElementTree.ParseError):
+            continue
+        description = root.find(f"releases/release[@version='{VERSION}']/description")
+        if description is None:
+            return ""
+        return "".join(_notes_markup(element) for element in description)
+    return ""
+
+
+def _notes_markup(element):
+    """One <p>, <ul> or <ol> of a metainfo description, with its text on one
+    line; anything else is left out."""
+    def text(e):
+        return html_escape(" ".join("".join(e.itertext()).split()), quote=False)
+
+    if element.tag == "p":
+        return f"<p>{text(element)}</p>"
+    if element.tag in ("ul", "ol"):
+        items = "".join(f"<li>{text(li)}</li>" for li in element.findall("li"))
+        return f"<{element.tag}>{items}</{element.tag}>"
+    return ""
+
+
+def issue_url():
+    """A new GitHub issue, already filled in with the versions that matter
+    for a bug: the app, the system and the libraries it draws with."""
+    system = GLib.get_os_info("PRETTY_NAME") or "Linux"
+    versions = (
+        f"MD Viewer {VERSION} · {system} · "
+        f"GTK {Gtk.get_major_version()}.{Gtk.get_minor_version()}.{Gtk.get_micro_version()} · "
+        f"libadwaita {Adw.get_major_version()}.{Adw.get_minor_version()}.{Adw.get_micro_version()} · "
+        f"WebKitGTK {WebKit.get_major_version()}.{WebKit.get_minor_version()}.{WebKit.get_micro_version()}"
+    )
+    body = (
+        "<!-- Found a bug? We checked, it's not a feature. -->\n\n"
+        "## What happened?\n\n"
+        "<!-- Screenshots welcome, the weirder the better. -->\n\n"
+        "## What did you expect?\n\n\n"
+        "---\n"
+        f"{versions}\n"
+    )
+    return f"{REPO_URL}/issues/new?body={quote(body)}"
 
 
 def main():

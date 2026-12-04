@@ -22,7 +22,7 @@ Download `mdview_<version>_all.deb` from the
 double-click it, or run:
 
 ```sh
-sudo apt install ./mdview_1.4.2_all.deb
+sudo apt install ./mdview_1.5.0_all.deb
 ```
 
 apt installs the dependencies (GTK 4, libadwaita, WebKitGTK 6) automatically.
@@ -73,6 +73,13 @@ Save screenshots of a rendered file, for checking changes:
 ```sh
 tools/snapshot.py samples/test.md /tmp/shot dark   # or light
 ```
+
+## Found a bug?
+
+We checked, it's not a feature. Open **About → Report an Issue** in the app:
+it starts a [GitHub issue](https://github.com/alexandrubichis/md-viewer/issues/new)
+with your Ubuntu and library versions already filled in. Screenshots welcome,
+the weirder the better.
 
 ## Credits
 

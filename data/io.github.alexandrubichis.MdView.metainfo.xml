@@ -27,6 +27,17 @@
     <mediatype>text/markdown</mediatype>
   </provides>
   <releases>
+    <release version="1.5.0" date="2026-12-04">
+      <description>
+        <p>The About window has more to offer:</p>
+        <ul>
+          <li>What's New, with the changes in this version</li>
+          <li>Report an Issue opens a GitHub issue with your system details
+          already filled in</li>
+          <li>A link to the project on GitHub</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.4.2" date="2026-12-04">
       <description>
         <p>Dragging selected text no longer shows a large copy of it over the
